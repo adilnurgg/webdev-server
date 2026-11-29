@@ -25,6 +25,7 @@ if (process.env.SERVER_ENV !== "development") {
   sessionOptions.cookie = {
     sameSite: "none",
     secure: true,
+    domain: process.env.SERVER_URL,
   };
 }
 app.use(session(sessionOptions));
@@ -36,4 +37,4 @@ EnrollmentRoutes(app, db);
 AssignmentRoutes(app, db);
 Lab5(app);
 Hello(app);
-app.listen(4000);
+app.listen(process.env.PORT || 4000);
