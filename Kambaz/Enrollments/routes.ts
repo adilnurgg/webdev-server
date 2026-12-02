@@ -1,26 +1,34 @@
 import EnrollmentsDao from "./dao";
 
-export default function EnrollmentRoutes(app, db) {
-  const dao = EnrollmentsDao(db);
-  const enrollUserInCourse = (req, res) => {
-    const { userId, courseId } = req.params;
-    dao.enrollUserInCourse(userId, courseId);
-    res.sendStatus(200);
-  };
-  const unenrollUserFromCourse = (req, res) => {
-    const { userId, courseId } = req.params;
-    dao.unenrollUserFromCourse(userId, courseId);
-    res.sendStatus(200);
-  };
-  const findEnrollmentsForCurrentUser = (req, res) => {
+export default function EnrollmentRoutes(app) {
+  const enrollmentsDao = EnrollmentsDao();
+  const findEnrollmentsForCurrentUser = async (req, res) => {
     const currentUser = req.session["currentUser"];
     if (!currentUser) {
       res.status(401).json({ message: "You must be signed in." });
       return;
     }
-    res.json(dao.findEnrollmentsForUser(currentUser._id));
+    const enrollments = await enrollmentsDao.findEnrollmentsForUser(currentUser._id);
+    res.json(enrollments);
   };
-
+  const enrollUserInCourse = async (req, res) => {
+    let { uid, cid } = req.params;
+    if (uid === "current") {
+      uid = req.session["currentUser"]._id;
+    }
+    const status = await enrollmentsDao.enrollUserInCourse(uid, cid);
+    res.send(status);
+  };
+  const unenrollUserFromCourse = async (req, res) => {
+    let { uid, cid } = req.params;
+    if (uid === "current") {
+      uid = req.session["currentUser"]._id;
+    }
+    const status = await enrollmentsDao.unenrollUserFromCourse(uid, cid);
+    res.send(status);
+  };
+  app.post("/api/users/:uid/courses/:cid", enrollUserInCourse);
+  app.delete("/api/users/:uid/courses/:cid", unenrollUserFromCourse);
   app.get("/api/users/current/enrollments", findEnrollmentsForCurrentUser);
   app.post("/api/users/:userId/courses/:courseId", enrollUserInCourse);
   app.delete("/api/users/:userId/courses/:courseId", unenrollUserFromCourse);
