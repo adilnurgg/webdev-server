@@ -76,14 +76,13 @@ export default function UserRoutes(app) {
     res.json(user);
   };
   app.post("/api/users", createUser);
+  app.get("/api/users/profile", profile);
   app.put("/api/users/:userId", updateUser);
   app.get("/api/users/:userId", findUserById);
   app.get("/api/users", findAllUsers);
   app.post("/api/users/signup", signup);
   app.post("/api/users/signin", signin);
   app.post("/api/users/signout", signout);
-  app.get("/api/users/profile", profile);
-  app.get("/api/users/profile", profile);
   app.put("/api/users/:userId", updateUser);
   app.post("/api/users/signout", signout);
 }
