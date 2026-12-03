@@ -13,6 +13,7 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModulesRoutes from "./Kambaz/Modules/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
+import TodoRoutes from "./Lab6/routes";
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
   "mongodb://127.0.0.1:27017/kambaz";
@@ -42,6 +43,7 @@ CourseRoutes(app);
 ModulesRoutes(app);
 EnrollmentRoutes(app);
 AssignmentRoutes(app);
+TodoRoutes(app);
 Lab5(app);
 Lab6(app);
 Hello(app);
