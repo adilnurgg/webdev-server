@@ -34,11 +34,8 @@ export default function TodoRoutes(app: any) {
   };
 
   const updateTodo = async (req, res) => {
-    const completed = req.body.completed;
-    const status = await dao.updateTodo(
-      req.params.id,
-      completed === true || completed === "true"
-    );
+    const { _id, ...updates } = req.body;
+    const status = await dao.updateTodo(req.params.id, updates);
     res.json(status);
   };
 

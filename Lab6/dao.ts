@@ -10,8 +10,8 @@ export default function TodosDao() {
 
   const createTodo = (title: string) => model.create({ title: title, _id: uuidv4(), description: "", completed: false });
 
-  const updateTodo = (todoId: string, completed: boolean) =>
-    model.updateOne({ _id: todoId }, { completed: completed });
+  const updateTodo = (todoId: string, todoUpdates: any) =>
+    model.updateOne({ _id: todoId }, { $set: todoUpdates });
 
   const deleteTodo = (todoId: string) => model.deleteOne({ _id: todoId });
 
