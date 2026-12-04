@@ -18,6 +18,9 @@ export default function EnrollmentsDao() {
       _id: `${userId}-${courseId}`,
     });
   }
+  function findEnrollment(user, course) {
+    return model.findOne({ user, course });
+  }
   function unenrollUserFromCourse(user, course) {
     return model.deleteOne({ user, course });
   }
@@ -27,6 +30,7 @@ export default function EnrollmentsDao() {
   }
   return {
     enrollUserInCourse,
+    findEnrollment,
     unenrollUserFromCourse,
     findEnrollmentsForUser,
     findCoursesForUser,

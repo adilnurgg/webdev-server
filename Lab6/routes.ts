@@ -11,7 +11,7 @@ export default function TodoRoutes(app: any) {
       database: connected ? mongoose.connection.name : "disconnected",
       note: connected
         ? "Connected to MongoDB."
-        : "DATABASE_CONNECTION_STRING is set, but the server is not connected.",
+        : "Server is not connected.",
     });
   };
 

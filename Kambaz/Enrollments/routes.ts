@@ -14,7 +14,17 @@ export default function EnrollmentRoutes(app) {
   const enrollUserInCourse = async (req, res) => {
     let { uid, cid } = req.params;
     if (uid === "current") {
-      uid = req.session["currentUser"]._id;
+      const currentUser = req.session["currentUser"];
+      if (!currentUser) {
+        res.sendStatus(401);
+        return;
+      }
+      uid = currentUser._id;
+    }
+    const existing = await enrollmentsDao.findEnrollment(uid, cid);
+    if (existing) {
+      res.send(existing);
+      return;
     }
     const status = await enrollmentsDao.enrollUserInCourse(uid, cid);
     res.send(status);
@@ -28,6 +38,6 @@ export default function EnrollmentRoutes(app) {
     res.send(status);
   };
   app.get("/api/users/current/enrollments", findEnrollmentsForCurrentUser);
-  app.post("/api/users/:userId/courses/:courseId", enrollUserInCourse);
-  app.delete("/api/users/:userId/courses/:courseId", unenrollUserFromCourse);
+  app.post("/api/users/:uid/courses/:cid", enrollUserInCourse);
+  app.delete("/api/users/:uid/courses/:cid", unenrollUserFromCourse);
 }
