@@ -13,6 +13,8 @@ import ModulesRoutes from "./Kambaz/Modules/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import TodoRoutes from "./Lab6/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
+import QuizAttemptRoutes from "./Kambaz/QuizAttempts/routes";
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
   "mongodb://127.0.0.1:27017/kambaz";
@@ -43,6 +45,8 @@ ModulesRoutes(app);
 EnrollmentRoutes(app);
 AssignmentRoutes(app);
 TodoRoutes(app);
+QuizRoutes(app);
+QuizAttemptRoutes(app);
 Lab5(app);
 Hello(app);
 app.listen(process.env.PORT || 4000);
